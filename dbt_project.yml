@@ -31,6 +31,10 @@ clean-targets:         # directories to be removed by `dbt clean`
 models:
   +static_analysis: strict
   jaffle_shop:
+    cache_repro_upstream:
+      +sync:
+        schema_refresh_interval: "0s"
+
     staging:
       +materialized: view
       +group: staging
