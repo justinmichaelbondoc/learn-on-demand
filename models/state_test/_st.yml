@@ -1,0 +1,18 @@
+sources:
+  - name: st_raw
+    database: "{{ target.database }}"
+    schema: "{{ target.schema }}"
+    tables:
+      - name: st_raw_events
+
+models:
+  - name: st_parent
+    config:
+      materialized: table
+      state:
+        lag_tolerance: 0s
+  - name: st_child
+    config:
+      materialized: table
+      state:
+        lag_tolerance: 24h
