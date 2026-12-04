@@ -4,6 +4,7 @@ sources:
     schema: "{{ target.schema }}"
     tables:
       - name: st_raw_events
+      - name: st_outside_view
 
 models:
   - name: st_parent
@@ -12,6 +13,11 @@ models:
       state:
         lag_tolerance: 0s
   - name: st_child
+    config:
+      materialized: table
+      state:
+        lag_tolerance: 24h
+  - name: st_child_via_view
     config:
       materialized: table
       state:
