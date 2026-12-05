@@ -34,7 +34,7 @@ models:
     config:
       materialized: table
       state:
-        lag_tolerance: 0s
+        lag_tolerance: 30m
   - name: st_child_vol
     config:
       materialized: table
