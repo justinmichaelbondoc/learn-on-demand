@@ -22,3 +22,11 @@ models:
       materialized: table
       state:
         lag_tolerance: 24h
+  - name: st_dbt_view
+    config:
+      materialized: view
+  - name: st_child_via_dbt_view
+    config:
+      materialized: table
+      state:
+        lag_tolerance: 24h
