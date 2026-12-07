@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: st_var_parent
+    config:
+      materialized: table
+      state:
+        lag_tolerance: 24h
+  - name: st_var_child
+    config:
+      materialized: table
+      state:
+        lag_tolerance: 24h
+  - name: st_var_grandchild
+    config:
+      materialized: table
+      state:
+        lag_tolerance: 24h
+  - name: st_novar_parent
+    config:
+      materialized: table
+      state:
+        lag_tolerance: 24h
+  - name: st_novar_child
+    config:
+      materialized: table
+      state:
+        lag_tolerance: 24h
