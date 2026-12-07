@@ -41,7 +41,8 @@ models:
   - name: st_vol_view_evs
     config:
       materialized: view
-      evaluate_volatile_sql: true
+      state:
+        evaluate_volatile_sql: true
   - name: st_child_via_vol_view_evs
     config:
       materialized: table
