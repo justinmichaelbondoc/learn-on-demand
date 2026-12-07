@@ -1,0 +1,15 @@
+models:
+  - name: st_cond_inc
+    config:
+      state:
+        lag_tolerance: 0s
+  - name: st_child_cond
+    config:
+      materialized: table
+      state:
+        lag_tolerance: 24h
+  - name: st_child_cond_direct
+    config:
+      materialized: table
+      state:
+        lag_tolerance: 24h
