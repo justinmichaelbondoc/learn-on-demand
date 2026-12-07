@@ -30,6 +30,23 @@ models:
       materialized: table
       state:
         lag_tolerance: 24h
+  - name: st_vol_view
+    config:
+      materialized: view
+  - name: st_child_via_vol_view
+    config:
+      materialized: table
+      state:
+        lag_tolerance: 24h
+  - name: st_vol_view_evs
+    config:
+      materialized: view
+      evaluate_volatile_sql: true
+  - name: st_child_via_vol_view_evs
+    config:
+      materialized: table
+      state:
+        lag_tolerance: 24h
   - name: st_parent_vol
     config:
       materialized: table
