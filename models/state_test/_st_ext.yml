@@ -1,0 +1,26 @@
+sources:
+  - name: st_ext
+    database: "{{ target.database }}"
+    schema: "{{ target.schema }}"
+    tables:
+      - name: st_ext_outside_view
+
+models:
+  - name: st_ext_base
+    config:
+      materialized: table
+      state:
+        lag_tolerance: 0s
+  - name: st_ext_dbt_view
+    config:
+      materialized: view
+  - name: st_ext_child
+    config:
+      materialized: table
+      state:
+        lag_tolerance: 24h
+  - name: st_ext_child_direct
+    config:
+      materialized: table
+      state:
+        lag_tolerance: 24h
