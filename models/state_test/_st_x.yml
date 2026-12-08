@@ -1,0 +1,25 @@
+sources:
+  - name: st_x
+    database: "{{ target.database }}"
+    schema: "{{ target.schema }}_ext"
+    tables:
+      - name: st_x_view_raw
+      - name: st_x_view_mixed
+
+models:
+  - name: st_x_dbt_view_raw
+    config:
+      materialized: view
+  - name: st_x_child_raw
+    config:
+      materialized: table
+      state:
+        lag_tolerance: 24h
+  - name: st_x_dbt_view_mixed
+    config:
+      materialized: view
+  - name: st_x_child_mixed
+    config:
+      materialized: table
+      state:
+        lag_tolerance: 24h
