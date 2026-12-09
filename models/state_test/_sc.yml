@@ -1,0 +1,26 @@
+models:
+  - name: sc_prestg
+    config:
+      materialized: view
+  - name: sc_stg_nd
+    config:
+      state:
+        lag_tolerance: 0s
+  - name: sc_stg_det
+    config:
+      state:
+        lag_tolerance: 0s
+  - name: sc_int_nd
+    config:
+      materialized: view
+  - name: sc_int_det
+    config:
+      materialized: view
+  - name: sc_child_nd
+    config:
+      state:
+        lag_tolerance: 24h
+  - name: sc_child_det
+    config:
+      state:
+        lag_tolerance: 24h
