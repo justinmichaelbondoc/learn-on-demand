@@ -1,6 +1,7 @@
 {% materialization incremental_merge_standin, adapter='snowflake' %}
   {%- set unique_key = config.require('unique_key') -%}
   {%- set prune_col = config.get('meta', {}).get('prune_column') -%}
+  {%- set touch_after = config.get('meta', {}).get('touch_after') -%}
   {%- set target_relation = this.incorporate(type='table') -%}
   {%- set existing_relation = load_relation(this) -%}
 
@@ -34,6 +35,11 @@
       when not matched then insert ({{ cols | join(', ') }})
       values ({% for c in cols %}s.{{ c }}{% if not loop.last %}, {% endif %}{% endfor %})
     {% endcall %}
+    {% if touch_after %}
+      {% call statement('touch_after') %}
+        update {{ target_relation }} set {{ unique_key }} = {{ unique_key }}
+      {% endcall %}
+    {% endif %}
   {% endif %}
 
   {{ run_hooks(post_hooks) }}

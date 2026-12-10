@@ -1,0 +1,27 @@
+models:
+  - name: sr_stg
+    config:
+      state:
+        lag_tolerance: 0s
+  - name: sr_stg_t
+    config:
+      state:
+        lag_tolerance: 0s
+  - name: sr_touch
+    config:
+      state:
+        lag_tolerance: 0s
+  - name: sr_int
+    config:
+      materialized: view
+  - name: sr_int_t
+    config:
+      materialized: view
+  - name: sr_child
+    config:
+      state:
+        lag_tolerance: 24h
+  - name: sr_child_t
+    config:
+      state:
+        lag_tolerance: 24h
