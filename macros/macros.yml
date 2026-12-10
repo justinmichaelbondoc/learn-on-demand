@@ -1,8 +1,0 @@
-macros:
-  - name: cents_to_dollars
-    arguments:
-      - name: decimal_places
-        description: hello world
-      - name: column_name
-        description: hello world
-

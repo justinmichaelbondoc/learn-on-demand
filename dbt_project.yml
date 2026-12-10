@@ -1,58 +1,18 @@
-# Name your project! Project names should contain only lowercase characters
-# and underscores. A good package name should reflect your organization's
-# name or the intended use of these models
 name: 'jaffle_shop'
 version: '1.0.0'
 config-version: 2
 
-# This setting configures which "profile" dbt uses for this project.
 profile: 'default'
 
-# These configurations specify where dbt should look for different types of files.
-# The `source-paths` config, for example, states that models in this project can be
-# found in the "models/" directory. You probably won't need to change these!
-analysis-paths: ["analysis"]
-test-paths: ["tests"]
 macro-paths: ["macros"]
-seed-paths: ["data"]
+model-paths: ["models"]
 
-snapshot-paths: ["snapshots"]
-clean-targets:         # directories to be removed by `dbt clean`
+clean-targets:
   - "target"
-  - "dbt_modules"
+  - "dbt_packages"
 
-
-# Configuring models
-# Full documentation: https://docs.getdbt.com/docs/configuring-models
-
-# In this example config, we tell dbt to build all models in the example/ directory
-# as tables. These settings can be overridden in the individual model files
-# using the `{{ config(...) }}` macro.
 models:
-  +static_analysis: strict
-  jaffle_shop:
-    staging:
-      +materialized: view
-      +group: staging
-    marts:
-      +materialized: table
-      +group: marts
-
-seeds:
-  +static_analysis: strict
-
-snapshots:
   +static_analysis: strict
 
 sources:
   +static_analysis: strict
-
-analyses:
-  +static_analysis: strict
-
-data_tests:
-  +static_analysis: strict
-
-unit_tests:
-  +static_analysis: strict
-
