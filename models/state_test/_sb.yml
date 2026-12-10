@@ -1,12 +1,9 @@
 models:
-  - name: sv_parent
+  - name: sb_parent
     config:
       state:
         lag_tolerance: 0s
-  - name: sv_view
-    config:
-      materialized: view
-  - name: sv_child
+  - name: sb_child
     config:
       materialized: table
       state:

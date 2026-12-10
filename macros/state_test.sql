@@ -4,10 +4,10 @@
   {% do run_query("insert into " ~ t ~ " select coalesce(max(id), 0) + 1, sysdate() from " ~ t) %}
 {% endmacro %}
 
-{% macro sv_noop_update() %}
-  {% do run_query('update ' ~ target.database ~ '.' ~ target.schema ~ '.sv_parent set id = id') %}
+{% macro sq_noop_update() %}
+  {% do run_query('update ' ~ target.database ~ '.' ~ target.schema ~ '.sq_parent set id = id') %}
 {% endmacro %}
 
-{% macro sz_noop_update() %}
-  {% do run_query('update ' ~ target.database ~ '.' ~ target.schema ~ '.sz_parent set id = id') %}
+{% macro sb_noop_update() %}
+  {% do run_query('update ' ~ target.database ~ '.' ~ target.schema ~ '.sb_parent set id = id') %}
 {% endmacro %}
