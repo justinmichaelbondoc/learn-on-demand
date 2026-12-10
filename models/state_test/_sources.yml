@@ -1,0 +1,6 @@
+sources:
+  - name: st_raw
+    database: "{{ target.database }}"
+    schema: "{{ target.schema }}"
+    tables:
+      - name: st_raw_events
