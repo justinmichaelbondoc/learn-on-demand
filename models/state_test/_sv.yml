@@ -1,0 +1,29 @@
+models:
+  - name: sv_parent
+    config:
+      state:
+        lag_tolerance: 0s
+  - name: sv_view
+    config:
+      materialized: view
+  - name: sv_child
+    config:
+      materialized: table
+      state:
+        lag_tolerance: 24h
+  - name: su_parent
+    config:
+      state:
+        lag_tolerance: 0s
+  - name: su_touch
+    config:
+      state:
+        lag_tolerance: 0s
+  - name: su_view
+    config:
+      materialized: view
+  - name: su_child
+    config:
+      materialized: table
+      state:
+        lag_tolerance: 24h
