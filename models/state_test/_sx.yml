@@ -1,0 +1,36 @@
+models:
+  - name: sx_parent
+    config:
+      materialized: table
+      state:
+        lag_tolerance: 0s
+  - name: sx_touch
+    config:
+      state:
+        lag_tolerance: 0s
+  - name: sx_view
+    config:
+      materialized: view
+  - name: sx_child
+    config:
+      materialized: table
+      state:
+        lag_tolerance: 24h
+  - name: sy_parent
+    config:
+      materialized: table
+      state:
+        lag_tolerance: 0s
+  - name: sy_view
+    config:
+      materialized: view
+  - name: sy_child
+    config:
+      materialized: table
+      state:
+        lag_tolerance: 24h
+  - name: sy_child_ref
+    config:
+      materialized: table
+      state:
+        lag_tolerance: 24h
