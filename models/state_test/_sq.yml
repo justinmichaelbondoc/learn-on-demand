@@ -1,0 +1,18 @@
+models:
+  - name: sq_parent
+    config:
+      state:
+        lag_tolerance: 0s
+  - name: sq_view
+    config:
+      materialized: view
+  - name: sq_child
+    config:
+      materialized: table
+      state:
+        lag_tolerance: 24h
+  - name: sq_child_ref
+    config:
+      materialized: table
+      state:
+        lag_tolerance: 24h
