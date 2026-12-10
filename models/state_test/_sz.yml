@@ -1,0 +1,29 @@
+models:
+  - name: sz_parent
+    config:
+      state:
+        lag_tolerance: 0s
+  - name: sz_view
+    config:
+      materialized: view
+  - name: sz_child
+    config:
+      materialized: table
+      state:
+        lag_tolerance: 24h
+  - name: sw_parent
+    config:
+      state:
+        lag_tolerance: 0s
+  - name: sw_touch
+    config:
+      state:
+        lag_tolerance: 0s
+  - name: sw_view
+    config:
+      materialized: view
+  - name: sw_child
+    config:
+      materialized: table
+      state:
+        lag_tolerance: 24h
