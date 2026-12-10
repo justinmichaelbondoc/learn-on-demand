@@ -1,0 +1,23 @@
+models:
+  - name: sm_stg
+    config:
+      state:
+        lag_tolerance: 0s
+  - name: sm_stg_np
+    config:
+      state:
+        lag_tolerance: 0s
+  - name: sm_int
+    config:
+      materialized: view
+  - name: sm_int_np
+    config:
+      materialized: view
+  - name: sm_child
+    config:
+      state:
+        lag_tolerance: 24h
+  - name: sm_child_np
+    config:
+      state:
+        lag_tolerance: 24h
